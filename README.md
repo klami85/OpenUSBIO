@@ -1,16 +1,19 @@
 # OpenUSBIO Beta
 
-**OpenUSBIO is a USB driver compatibility layer for the X-Rite i1Pro and i1Pro 2 families and their OEM variants.** It lets existing applications use these instruments with compatible third-party USB drivers on modern versions of Windows 11 (25H2, 26H1 and newer), where Windows driver signing policy can block the original drivers.
+**OpenUSBIO is a USB driver compatibility layer for the X-Rite i1Pro and i1Pro 2 spectrophotometer families and their OEM variants.** It enables existing applications to use these instruments with compatible third-party USB drivers on modern versions of Windows 11 (25H2, 26H1, and newer), where stricter driver signing policies prevent the original drivers from loading, rendering these instruments unusable. OpenUSBIO restores full functionality of these instruments by using alternative USB drivers and a dedicated proxy library.
 
 ![OpenUSBIO transport diagram](docs/images/how-it-works.svg)
 
 ## Download
 
-The [releases page](https://github.com/klami85/OpenUSBIO/releases) lists available Windows packages. The Manager package installs and removes the proxies. It includes an offline application catalog and checks for catalog updates independently of Manager and proxy releases. The manual package contains the same four proxies and their USB runtimes. See the [installation guide](docs/installation.md) and [application compatibility list](docs/application-compatibility.md).
+The [releases page](https://github.com/klami85/OpenUSBIO/releases) provides two Windows packages:
 
-**Windows SmartScreen.** On first launch, Microsoft Defender SmartScreen may stop a new Manager release and show an unrecognized app warning if that version has little download history. [How SmartScreen reputation works](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+- **Manager package** – automatically detects supported applications, assists with installing alternative USB drivers, and manages proxy installation and removal. It includes an offline application catalog and checks for catalog updates independently of Manager and proxy releases.
+- **Manual package** – contains the same four proxies and their required USB runtimes. Installation requires manually renaming the original library files and copying the appropriate proxy and runtime files into the application directory.
 
-Download the ZIP from the releases page above and compare its SHA-256 checksum with the checksum shown for that release asset. If the checksums differ or Windows reports a specific threat, stop and [report it on GitHub](https://github.com/klami85/OpenUSBIO/issues).
+See the [installation guide](docs/installation.md) and [application compatibility list](docs/application-compatibility.md).
+
+**Windows SmartScreen.** On first launch, Microsoft Defender SmartScreen may block a new Manager release and display an unrecognized app warning if that version has limited download history. We plan to digitally sign the application once a stable version is released, provided the project gains a sufficiently large user base. [How SmartScreen reputation works](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
 
 ![OpenUSBIO Manager](docs/images/printscreen.webp)
 
@@ -45,13 +48,19 @@ OpenUSBIO is designed to work with compatible USB drivers while Secure Boot, dri
 
 ## Compatibility
 
-i1Pro and i1Pro 2 spectrophotometers passed tests with compatible alternative USB drivers in X-Rite i1Diagnostics and selected applications, including X-Rite i1Profiler, EFI Fiery Color Profiler Suite, BabelColor PatchTool and CT&A, CHROMiX ColorThink, Pantone Color Manager, Roland VersaWorks, and ONYX Thrive. Testing covers recent applications as well as older releases, including Fiery Color Profiler Suite 3 and the i1Profiler releases supporting i1Pro 2. Available measurement modes depend on the instrument, SDK and application. Use only one connected spectrophotometer and one measurement application at a time.
+i1Pro and i1Pro 2 spectrophotometers passed tests with compatible alternative USB drivers in X-Rite i1Diagnostics and selected applications, including X-Rite i1Profiler, EFI Fiery Color Profiler Suite, BabelColor PatchTool and CT&A, CHROMiX ColorThink, Pantone Color Manager, Roland VersaWorks, and ONYX Thrive. Testing covers both recent and older application releases.
 
-Other older application versions are expected to work if they use a compatible SDK, though compatibility still needs to be confirmed. If the Manager does not detect an older version, use **Add manually** to select its SDK DLL or follow the manual proxy installation steps. See [application compatibility](docs/application-compatibility.md), [SDK paths](docs/application-paths.md), and [manual installation](docs/installation.md#install-manually).
+Other applications are expected to work if they use a compatible SDK, although compatibility still needs to be confirmed. If the Manager does not detect an older application, use **Add manually** to select its SDK DLL or follow the manual proxy installation steps.
+
+If you discover another compatible application, please consider submitting a **compatibility report** with the application name, version, and default installation paths of its executable (EXE) and SDK library (DLL) files. Your feedback helps expand the application catalog and improve automatic detection.
+
+See [application compatibility](docs/application-compatibility.md), [SDK paths](docs/application-paths.md), and [manual installation](docs/installation.md#install-manually).
 
 ### Measurement validation
 
-Comparative measurements with an i1Pro 2 in XRGA M0 mode using the original X-Rite USB driver and OpenUSBIO using the libusb-win32 driver and libusbK runtime, including OEM repeatability tests with recalibration between sessions, showed colorimetric agreement comparable to the instrument's natural measurement variability in this configuration.
+Comparative measurements were performed with an i1Pro 2 in XRGA (M0, M1, M2) and legacy (M0) modes, using both the original X-Rite USB driver and OpenUSBIO with the libusb-win32 driver and libusbK runtime.
+
+Testing also included OEM repeatability tests with recalibration between measurement sessions. The observed colorimetric differences were comparable to the instrument's natural measurement variability in the tested configuration.
 
 ### Optional SDK configuration
 
@@ -90,7 +99,9 @@ OpenAI Codex and ChatGPT greatly assisted with development, testing, and documen
 
 ## Interoperability and intellectual property
 
-OpenUSBIO is an independent interoperability project based on observed interface behavior and documented USB technologies. OpenUSBIO translates USB communication between the X-Rite SDK and the alternative USB driver. The original X-Rite SDK supplied with the measurement application remains responsible for measurement algorithms. OpenUSBIO packages contain the compatibility layer and its runtime dependencies. [Distribution notice](packaging/NOTICE.txt)
+OpenUSBIO is an independent interoperability project based on observed interface behavior and documented USB technologies. It focuses on instruments that have reached end-of-life (EOL), are no longer officially supported by the manufacturer, and lack official USB drivers compatible with modern versions of Windows.
+
+OpenUSBIO translates USB communication between the X-Rite SDK and the alternative USB driver. The original X-Rite SDK supplied with the measurement application remains responsible for measurement algorithms. OpenUSBIO packages contain the compatibility layer and its runtime dependencies. [Distribution notice](packaging/NOTICE.txt)
 
 Articles 1(2), 5(3) and 6 of EU Directive 2009/24/EC address the principles underlying software interfaces, observation and testing by authorized users, and the conditions for decompilation needed to achieve interoperability. [Directive 2009/24/EC](https://eur-lex.europa.eu/eli/dir/2009/24/oj/eng)
 
