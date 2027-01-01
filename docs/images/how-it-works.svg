@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="418" viewBox="0 0 860 418" role="img" aria-labelledby="title description">
+  <title id="title">OpenUSBIO driver paths and application compatibility</title>
+  <desc id="description">libusb-win32 is the recommended driver for i1pro and i1pro2. Microsoft WinUSB is an alternative for i1pro2 only. ArgyllCMS applications use libusb-win32 directly.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#43556a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="416" rx="16" fill="#f8fafc" stroke="#b8c5d3"/>
+  <g font-family="system-ui, Segoe UI, sans-serif" fill="#17283c">
+    <g font-weight="700" font-size="18">
+      <text x="32" y="37">Original setup</text>
+      <text x="32" y="151">With OpenUSBIO</text>
+    </g>
+    <text x="828" y="151" text-anchor="end" font-size="14" fill="#425470">Assign one USB driver using Zadig</text>
+    <g fill="#fff" stroke="#a8b8c9">
+      <rect x="32" y="52" width="220" height="52" rx="9"/>
+      <rect x="292" y="52" width="188" height="52" rx="9"/>
+      <rect x="520" y="52" width="308" height="52" rx="9"/>
+      <rect x="32" y="171" width="220" height="58" rx="9"/>
+      <rect x="292" y="171" width="188" height="58" rx="9"/>
+      <rect x="520" y="171" width="308" height="58" rx="9" fill="#e1edff" stroke="#7193bb"/>
+      <rect x="32" y="294" width="490" height="101" rx="11" fill="#e0f3e8" stroke="#70a889"/>
+      <rect x="550" y="294" width="278" height="101" rx="11" fill="#e6eefb" stroke="#7193bb"/>
+    </g>
+    <g fill="none" stroke="#43556a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M258 78 H286"/>
+      <path d="M486 78 H514"/>
+      <path d="M258 200 H286"/>
+      <path d="M486 200 H514"/>
+      <path d="M674 229 V262 H277 V289"/>
+      <path d="M674 262 H689 V289"/>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="142" y="84">Application</text>
+      <text x="386" y="84">X-Rite SDK</text>
+      <text x="674" y="84">Original X-Rite USB driver</text>
+      <text x="142" y="206">Application</text>
+      <text x="386" y="206">X-Rite SDK</text>
+      <text x="674" y="206" font-weight="700">OpenUSBIO Proxy</text>
+      <text x="430" y="282" font-weight="700">Alternative drivers</text>
+    </g>
+    <g font-weight="700">
+      <text x="54" y="328" font-size="24" fill="#164a33">libusb-win32</text>
+      <text x="54" y="356" font-size="16" fill="#164a33">Compatible with i1pro and i1pro2</text>
+      <text x="569" y="328" font-size="18" fill="#1d487b">Microsoft WinUSB</text>
+      <text x="569" y="352" font-size="14" fill="#1d487b">Alternative driver</text>
+    </g>
+    <g font-size="13" fill="#425470">
+      <text x="54" y="379">Recommended for ArgyllCMS and X-Rite SDK applications</text>
+      <text x="569" y="373">Compatible with i1pro2 only</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+OpenUSBIO is licensed under the GNU General Public License, version 3 or
+later. See LICENSE.txt in this directory.
+
+Third-party libraries retain their respective licenses.
+See AUTHORS-libusbK.txt for libusbK. The Manager package also includes
+THIRD-PARTY-NOTICES.html with an offline index of dependencies.
+
+OpenUSBIO is provided AS IS, without express or implied warranties.
+To the extent permitted by applicable law, the authors and contributors
+are not liable for losses or damages arising from use of the software
+or inability to use it, including data loss and incorrect measurements.
+See sections 15 through 17 of the GPL for the applicable terms.

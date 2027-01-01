@@ -1,0 +1,175 @@
+name: Windows Manager CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['manager-v*']
+    paths:
+      - 'manager/**'
+      - '!manager/assets/applications.json'
+      - 'packaging/bundled-proxy-tag.txt'
+      - 'packaging/licenses/**'
+      - 'packaging/NOTICE.txt'
+      - 'LICENSE'
+      - 'tools/New-OpenUSBIOManagerPackage.ps1'
+      - 'tools/Write-ManagerNotices.ps1'
+      - 'tools/WindowsPackageCommon.ps1'
+      - '.github/workflows/manager.yml'
+  pull_request:
+    paths:
+      - 'manager/**'
+      - '!manager/assets/applications.json'
+      - 'packaging/bundled-proxy-tag.txt'
+      - 'packaging/licenses/**'
+      - 'packaging/NOTICE.txt'
+      - 'LICENSE'
+      - 'tools/New-OpenUSBIOManagerPackage.ps1'
+      - 'tools/Write-ManagerNotices.ps1'
+      - 'tools/WindowsPackageCommon.ps1'
+      - '.github/workflows/manager.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    outputs:
+      bootstrap: ${{ steps.check.outputs.bootstrap }}
+      version: ${{ steps.check.outputs.version }}
+      channel: ${{ steps.check.outputs.channel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(tr -d '\r\n' < packaging/bundled-proxy-tag.txt)
+          [[ "$tag" =~ ^proxy-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          code=$(curl -sS -o release.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/$tag")
+          case "$code" in
+            200) jq -e '(.draft == false)' release.json >/dev/null
+                 jq -r 'if .prerelease then "channel=Pre-release" else "channel=Stable" end' release.json >> "$GITHUB_OUTPUT" ;;
+            404) grep -Fq "project(OpenUSBIO VERSION $version LANGUAGES" CMakeLists.txt
+                 echo 'channel=Pre-release' >> "$GITHUB_OUTPUT"
+                 echo 'bootstrap=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo "Release lookup failed ($code)"; exit 1 ;;
+          esac
+
+  # A fresh repository has no release yet. Build only the pinned source version.
+  bootstrap:
+    needs: pin
+    if: needs.pin.outputs.bootstrap == 'true'
+    uses: ./.github/workflows/windows.yml
+
+  build:
+    needs: [pin, bootstrap]
+    if: ${{ !cancelled() && needs.pin.result == 'success' && (needs.bootstrap.result == 'success' || needs.bootstrap.result == 'skipped') }}
+    env:
+      OPENUSBIO_BUNDLE_CHANNEL: ${{ needs.pin.outputs.channel }}
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate Manager version
+        id: version
+        shell: pwsh
+        run: |
+          $cargo = Get-Content manager/Cargo.toml -Raw
+          if ($cargo -notmatch '(?m)^version = "(\d+\.\d+\.\d+)"') { throw 'Missing Manager version' }
+          $version = $Matches[1]
+          if ($env:GITHUB_REF -like 'refs/tags/*' -and $env:GITHUB_REF -ne "refs/tags/manager-v$version") { throw 'Tag and Manager version disagree' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Build and test Manager only
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo +1.100.1 test --release --locked --manifest-path manager/Cargo.toml
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo +1.100.1 build --release --locked --manifest-path manager/Cargo.toml --bin openusbio-manager-gui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/download-artifact@v4
+        if: needs.pin.outputs.bootstrap == 'true'
+        with:
+          name: OpenUSBIO-Proxy-Windows-${{ needs.pin.outputs.version }}
+          path: ${{ runner.temp }}/pinned-proxy
+      - name: Verify pinned offline proxy
+        id: bundle
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = (Get-Content packaging/bundled-proxy-tag.txt -Raw).Trim()
+          if ($tag -notmatch '^(?:proxy-)?v(\d+\.\d+\.\d+)$') { throw 'Invalid pinned proxy tag' }
+          $version = $Matches[1]
+          $dir = Join-Path $env:RUNNER_TEMP 'pinned-proxy'
+          if ('${{ needs.pin.outputs.bootstrap }}' -eq 'true') {
+            $sum = (Get-Content (Join-Path $dir 'SHA256SUMS.txt') -Raw).Trim()
+            if ($sum -notmatch '^([a-fA-F0-9]{64})\s+OpenUSBIO-Manual-Windows\.zip$') { throw 'Invalid build checksum' }
+            $digest = $Matches[1]
+          } else {
+            $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" | ConvertFrom-Json
+            if ($LASTEXITCODE -or $release.draft) { throw 'Cannot load pinned release' }
+            $asset = @($release.assets | Where-Object { $_.name -eq 'OpenUSBIO-Manual-Windows.zip' -and $_.state -eq 'uploaded' })
+            if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:([a-fA-F0-9]{64})$') { throw 'Missing pinned proxy SHA-256' }
+            $digest = $Matches[1]
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern 'OpenUSBIO-Manual-Windows.zip' --dir $dir
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          $zip = Join-Path $dir 'OpenUSBIO-Manual-Windows.zip'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $digest) { throw 'Pinned proxy checksum mismatch' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "archive=$zip" >> $env:GITHUB_OUTPUT
+      - name: Package Manager with verified pinned proxy
+        shell: pwsh
+        env:
+          MANAGER_VERSION: ${{ steps.version.outputs.version }}
+          PROXY_VERSION: ${{ steps.bundle.outputs.version }}
+          PROXY_ARCHIVE: ${{ steps.bundle.outputs.archive }}
+        run: |
+          ./tools/New-OpenUSBIOManagerPackage.ps1 -ManagerExecutable manager/target/release/openusbio-manager-gui.exe -ProxyPackage $env:PROXY_ARCHIVE -ProxyVersion $env:PROXY_VERSION -ManagerVersion $env:MANAGER_VERSION -OutputDirectory out/windows
+      - name: Test offline import and reuse of both ZIP layouts
+        shell: pwsh
+        env:
+          OPENUSBIO_TEST_PROXY_ZIP: ${{ steps.bundle.outputs.archive }}
+        run: |
+          $env:OPENUSBIO_TEST_MANAGER_ZIP = (Resolve-Path out/windows/OpenUSBIO-Manager-Offline-Windows.zip).Path
+          $env:OPENUSBIO_TEST_WRAPPED_ZIP = Join-Path $env:RUNNER_TEMP 'outer.zip'
+          Compress-Archive -LiteralPath $env:OPENUSBIO_TEST_PROXY_ZIP -DestinationPath $env:OPENUSBIO_TEST_WRAPPED_ZIP
+          if (!(Test-Path -LiteralPath $env:OPENUSBIO_TEST_PROXY_ZIP)) { throw 'Proxy ZIP missing' }
+          $sample = Join-Path $env:RUNNER_TEMP 'configured'
+          Expand-Archive -LiteralPath $env:OPENUSBIO_TEST_PROXY_ZIP -DestinationPath $sample
+          foreach ($variant in 'Legacy-x86','Legacy-x64','XRGA-x86','XRGA-x64') {
+            [IO.File]::WriteAllText((Join-Path $sample "$variant/OpenUSBIO.ini"), '; sample')
+            if (!(Test-Path "out/windows/manager/proxy/$variant/*.dll")) { throw "Missing $variant" }
+          }
+          $old = Join-Path $env:RUNNER_TEMP 'old-layout'
+          New-Item -ItemType Directory -Path "$old/proxy/x64" -Force | Out-Null
+          Copy-Item -LiteralPath "$sample/XRGA-x64/i1Pro64.dll" -Destination "$old/proxy/x64"
+          $env:OPENUSBIO_TEST_OLD_LAYOUT = Join-Path $env:RUNNER_TEMP 'old-layout.zip'
+          Compress-Archive -Path "$old/*" -DestinationPath $env:OPENUSBIO_TEST_OLD_LAYOUT
+          $env:OPENUSBIO_TEST_CONFIGURED_ZIP = Join-Path $env:RUNNER_TEMP 'configured.zip'
+          Compress-Archive -Path "$sample/*" -DestinationPath $env:OPENUSBIO_TEST_CONFIGURED_ZIP
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'offline-import'
+          cargo +1.100.1 test --release --locked --manifest-path manager/Cargo.toml --lib release::tests::import_and_reopen_offline_packages -- --exact
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $index = Get-ChildItem -LiteralPath "$env:LOCALAPPDATA/OpenUSBIO-Manager/proxy-versions" -Recurse -Filter package.json
+          if (@($index).Count -ne 3) { throw 'Expected three unique offline packages after four imports' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenUSBIO-Manager-Windows-${{ steps.version.outputs.version }}
+          path: |
+            out/windows/OpenUSBIO-Manager-Offline-Windows.zip
+            out/windows/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

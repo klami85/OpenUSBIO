@@ -1,0 +1,44 @@
+.686
+.xmm
+.model flat
+OPTION CASEMAP:NONE
+EXTERN _resolve_legacy:PROC
+.code
+; Preserve the incoming stack, ECX/EDX register arguments and volatile
+; XMM argument registers. The resolver is cdecl; the original function
+; retains responsibility for its own return convention.
+forward_sdk MACRO entry, ordinal
+    LOCAL missing
+    PUBLIC entry
+entry LABEL NEAR
+    push ecx
+    push edx
+    sub esp, 96
+    movdqu [esp], xmm0
+    movdqu [esp+16], xmm1
+    movdqu [esp+32], xmm2
+    movdqu [esp+48], xmm3
+    movdqu [esp+64], xmm4
+    movdqu [esp+80], xmm5
+    push ordinal
+    call _resolve_legacy
+    add esp, 4
+    movdqu xmm0, [esp]
+    movdqu xmm1, [esp+16]
+    movdqu xmm2, [esp+32]
+    movdqu xmm3, [esp+48]
+    movdqu xmm4, [esp+64]
+    movdqu xmm5, [esp+80]
+    add esp, 96
+    pop edx
+    pop ecx
+    test eax, eax
+    jz missing
+    jmp eax
+missing:
+    mov ecx, 7 ; FAST_FAIL_FATAL_APP_EXIT: no common error return ABI.
+    int 29h
+ENDM
+
+@thunks@
+END

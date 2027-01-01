@@ -1,0 +1,40 @@
+EXTERN resolve_legacy:PROC
+.code
+; The reference exports have different signatures. Preserve all Windows x64
+; argument registers and tail-jump with the original stack and return address.
+forward_sdk MACRO entry, ordinal
+    LOCAL missing
+entry PROC FRAME
+    sub rsp, 136
+    .allocstack 136
+    .endprolog
+    mov [rsp+32], rcx
+    mov [rsp+40], rdx
+    mov [rsp+48], r8
+    mov [rsp+56], r9
+    movdqu [rsp+64], xmm0
+    movdqu [rsp+80], xmm1
+    movdqu [rsp+96], xmm2
+    movdqu [rsp+112], xmm3
+    mov ecx, ordinal
+    call resolve_legacy
+    test rax, rax
+    jz missing
+    mov rcx, [rsp+32]
+    mov rdx, [rsp+40]
+    mov r8, [rsp+48]
+    mov r9, [rsp+56]
+    movdqu xmm0, [rsp+64]
+    movdqu xmm1, [rsp+80]
+    movdqu xmm2, [rsp+96]
+    movdqu xmm3, [rsp+112]
+    add rsp, 136
+    jmp rax
+missing:
+    mov ecx, 7 ; FAST_FAIL_FATAL_APP_EXIT: no common error return ABI.
+    int 29h
+entry ENDP
+ENDM
+
+@thunks@
+END

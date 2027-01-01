@@ -1,0 +1,25 @@
+LIBRARY i1Pro64
+EXPORTS
+    I1_Calibrate=OpenUSBIO_original64.I1_Calibrate @1
+    I1_CloseDevice=OpenUSBIO_original64.I1_CloseDevice @2
+    I1_GetButtonStatusD=OpenUSBIO_original64.I1_GetButtonStatusD @3
+    I1_GetConnectionStatus=OpenUSBIO_original64.I1_GetConnectionStatus @4
+    I1_GetDensities=OpenUSBIO_original64.I1_GetDensities @5
+    I1_GetDensity=OpenUSBIO_original64.I1_GetDensity @6
+    I1_GetDevices=OpenUSBIO_original64.I1_GetDevices @7
+    I1_GetGlobalOption=OpenUSBIO_original64.I1_GetGlobalOption @8
+    I1_GetGlobalOptionD=OpenUSBIO_original64.I1_GetGlobalOptionD @9
+    I1_GetNumberOfAvailableSamples=OpenUSBIO_original64.I1_GetNumberOfAvailableSamples @10
+    I1_GetOption=OpenUSBIO_original64.I1_GetOption @11
+    I1_GetOptionD=OpenUSBIO_original64.I1_GetOptionD @12
+    I1_GetSpectrum=OpenUSBIO_original64.I1_GetSpectrum @13
+    I1_GetTriStimulus=OpenUSBIO_original64.I1_GetTriStimulus @14
+    I1_OpenDevice=OpenUSBIO_original64.I1_OpenDevice @15
+    I1_PluginHandshake=OpenUSBIO_original64.I1_PluginHandshake @16
+    I1_Private=OpenUSBIO_original64.I1_Private @17
+    I1_RegisterDeviceEventHandler=OpenUSBIO_original64.I1_RegisterDeviceEventHandler @18
+    I1_SetGlobalOption=OpenUSBIO_original64.I1_SetGlobalOption @19
+    I1_SetOption=OpenUSBIO_original64.I1_SetOption @20
+    I1_SetReferenceChartLine=OpenUSBIO_original64.I1_SetReferenceChartLine @21
+    I1_SetSubstrate=OpenUSBIO_original64.I1_SetSubstrate @22
+    I1_TriggerMeasurement=OpenUSBIO_original64.I1_TriggerMeasurement @23

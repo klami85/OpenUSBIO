@@ -1,0 +1,21 @@
+name: Validate application catalog
+on:
+  push:
+    branches: [main]
+    paths: ['manager/assets/applications.json', 'tools/check-catalog.mjs', '.github/workflows/catalog.yml']
+  pull_request:
+    paths: ['manager/assets/applications.json', 'tools/check-catalog.mjs', '.github/workflows/catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node tools/check-catalog.mjs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "applications": [
+    {
+      "id": "PatchTool",
+      "name": "BabelColor PatchTool",
+      "kind": "local",
+      "executables": [
+        "ptool.exe"
+      ],
+      "products": [
+        "PatchTool"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "BabelColor/PatchTool_V7/PTool.exe"
+        }
+      ]
+    },
+    {
+      "id": "Cta",
+      "name": "BabelColor CT&A",
+      "kind": "local",
+      "executables": [
+        "cta.exe"
+      ],
+      "products": [
+        "CT&A"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "BabelColor/CT&A_V6/CTA.exe"
+        }
+      ]
+    },
+    {
+      "id": "I1Profiler",
+      "name": "X-Rite i1Profiler",
+      "kind": "xrite",
+      "executables": [
+        "i1profiler.exe"
+      ],
+      "products": [
+        "i1Profiler"
+      ],
+      "parents": [],
+      "sdk_dirs": [],
+      "multiple_installations": false,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "X-Rite/i1Profiler/i1Profiler.exe"
+        }
+      ]
+    },
+    {
+      "id": "I1Diagnostics",
+      "name": "X-Rite i1Diagnostics",
+      "kind": "xrite",
+      "executables": [
+        "i1diagnostics.exe"
+      ],
+      "products": [
+        "i1Diagnostics"
+      ],
+      "parents": [],
+      "sdk_dirs": [],
+      "multiple_installations": false,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "X-Rite/i1Diagnostics 4/i1Diagnostics.exe"
+        }
+      ]
+    },
+    {
+      "id": "EfiColorVerifier",
+      "name": "EFI Color Verifier Stand-Alone",
+      "kind": "efi-verifier",
+      "executables": [
+        "eficolorverifier.exe"
+      ],
+      "products": [
+        "EFIColorVerifier",
+        "Color Verifier"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": false,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "EFI/EFI Color Verifier Stand-Alone/EFIColorVerifier.exe"
+        }
+      ]
+    },
+    {
+      "id": "Fiery",
+      "name": "Fiery Color Profiler Suite",
+      "kind": "fiery",
+      "executables": [
+        "fiery color profiler suite.exe",
+        "color profiler suite.exe",
+        "efi color profiler suite.exe",
+        "color profiler suite *.exe",
+        "efi color profiler suite *.exe",
+        "fiery color profiler suite *.exe"
+      ],
+      "products": [
+        "Color Profiler Suite"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": false,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "Fiery/Fiery Color Profiler Suite/Fiery Color Profiler Suite.exe"
+        }
+      ]
+    },
+    {
+      "id": "VersaWorks",
+      "name": "Roland VersaWorks",
+      "kind": "local",
+      "executables": [
+        "versaworks.exe",
+        "roland versaworks.exe"
+      ],
+      "products": [
+        "VersaWorks"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": []
+    },
+    {
+      "id": "VersaWorksDual",
+      "name": "Roland VersaWorks Dual",
+      "kind": "local",
+      "executables": [
+        "roland versaworks dual.exe"
+      ],
+      "products": [
+        "VersaWorks Dual"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": []
+    },
+    {
+      "id": "Onyx",
+      "name": "ONYX RIP",
+      "kind": "onyx",
+      "executables": [
+        "ripqueue.exe",
+        "postershop.exe",
+        "mediamanager.exe",
+        "preflightlauncher.exe"
+      ],
+      "products": [
+        "ONYX",
+        "Thrive",
+        "PosterShop",
+        "RIPCenter"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        "CDevs"
+      ],
+      "multiple_installations": true,
+      "default_paths": [
+        {
+          "root": "system-drive",
+          "path": "Thrive19/Server/postershop.exe"
+        }
+      ]
+    },
+    {
+      "id": "Pantone",
+      "name": "Pantone Color Manager",
+      "kind": "xrite",
+      "executables": [
+        "pantonecolormanager.exe"
+      ],
+      "products": [
+        "Pantone Color Manager"
+      ],
+      "parents": [],
+      "sdk_dirs": [],
+      "multiple_installations": false,
+      "default_paths": []
+    },
+    {
+      "id": "Flexi",
+      "name": "SAi Flexi / Production Manager",
+      "kind": "manual",
+      "executables": [
+        "app.exe",
+        "app2.exe"
+      ],
+      "products": [
+        "SAi",
+        "Flexi",
+        "Production Manager"
+      ],
+      "parents": [
+        "sai production suite",
+        "flexi"
+      ],
+      "sdk_dirs": [],
+      "multiple_installations": false,
+      "default_paths": []
+    },
+    {
+      "id": "Curve4",
+      "name": "CHROMiX Curve4",
+      "kind": "local",
+      "executables": [
+        "curve4*.exe"
+      ],
+      "products": [
+        "Curve4"
+      ],
+      "parents": [
+        "CHROMiX"
+      ],
+      "sdk_dirs": [
+        "libs",
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": []
+    },
+    {
+      "id": "ColorThink4",
+      "name": "CHROMiX ColorThink 4",
+      "kind": "local",
+      "executables": [
+        "colorthink 4.exe"
+      ],
+      "products": [
+        "ColorThink 4"
+      ],
+      "parents": [],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": true,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "CHROMiX/ColorThink 4/ColorThink 4.exe"
+        }
+      ]
+    },
+    {
+      "id": "ProfileMaker",
+      "name": "X-Rite ProfileMaker Professional",
+      "kind": "profilemaker",
+      "executables": [
+        "profilemaker.exe",
+        "profileeditor.exe",
+        "measuretool.exe",
+        "colorpicker.exe",
+        "calibrationloader.exe"
+      ],
+      "products": [
+        "ProfileMaker"
+      ],
+      "parents": [
+        "profilemaker"
+      ],
+      "sdk_dirs": [
+        ""
+      ],
+      "multiple_installations": false,
+      "default_paths": [
+        {
+          "root": "program-files",
+          "path": "X-Rite/ProfileMaker Professional 5.0.10/ProfileMaker.exe"
+        }
+      ]
+    }
+  ],
+  "scan_directories": [
+    "",
+    "VersaWorks",
+    "Server",
+    "MediaManager/bin",
+    "Preflight",
+    "Program",
+    "Program(x64)"
+  ],
+  "scan_roots": [
+    {
+      "root": "fixed-drive",
+      "directory": "",
+      "prefixes": [
+        "thrive",
+        "onyx",
+        "postershop",
+        "ripcenter"
+      ],
+      "applications": [
+        "Onyx"
+      ]
+    },
+    {
+      "root": "fixed-drive",
+      "directory": "Onyx",
+      "prefixes": [
+        "thrive",
+        "postershop",
+        "ripcenter"
+      ],
+      "applications": [
+        "Onyx"
+      ]
+    },
+    {
+      "root": "app-data",
+      "directory": "SAi",
+      "prefixes": [
+        "sai production suite",
+        "flexi"
+      ],
+      "applications": [
+        "Flexi"
+      ]
+    },
+    {
+      "root": "app-data",
+      "directory": "",
+      "prefixes": [
+        "sai production suite",
+        "flexi"
+      ],
+      "applications": [
+        "Flexi"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "SAi",
+      "prefixes": [
+        "sai production suite",
+        "flexi"
+      ],
+      "applications": [
+        "Flexi"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "CHROMiX",
+      "prefixes": [
+        "curve4",
+        "colorthink 4"
+      ],
+      "applications": [
+        "Curve4",
+        "ColorThink4"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "Fiery/Applications3",
+      "prefixes": [
+        "color profiler suite"
+      ],
+      "applications": [
+        "Fiery"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "Fiery",
+      "prefixes": [
+        "fiery color profiler suite",
+        "color profiler suite",
+        "efi color profiler suite",
+        "efi color verifier",
+        "color verifier"
+      ],
+      "applications": [
+        "Fiery",
+        "EfiColorVerifier"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "EFI",
+      "prefixes": [
+        "fiery color profiler suite",
+        "color profiler suite",
+        "efi color profiler suite",
+        "efi color verifier",
+        "color verifier"
+      ],
+      "applications": [
+        "Fiery",
+        "EfiColorVerifier"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "BabelColor",
+      "prefixes": [
+        "patchtool",
+        "ct&a"
+      ],
+      "applications": [
+        "PatchTool",
+        "Cta"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "",
+      "prefixes": [
+        "versaworks",
+        "roland versaworks"
+      ],
+      "applications": [
+        "VersaWorks",
+        "VersaWorksDual"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "X-Rite/i1Profiler",
+      "prefixes": [],
+      "applications": [
+        "I1Profiler"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "Pantone Color Manager",
+      "prefixes": [],
+      "applications": [
+        "Pantone"
+      ]
+    },
+    {
+      "root": "program-files",
+      "directory": "X-Rite",
+      "prefixes": [
+        "i1diagnostics",
+        "profilemaker"
+      ],
+      "applications": [
+        "I1Diagnostics",
+        "ProfileMaker"
+      ]
+    }
+  ]
+}

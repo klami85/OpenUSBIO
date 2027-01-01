@@ -1,0 +1,22 @@
+#define VFT_APP 0x00000001L
+1 ICON "assets/manager.ico"
+1 VERSIONINFO
+FILEVERSION OPENUSBIO_VERSION
+PRODUCTVERSION OPENUSBIO_VERSION
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "OpenUSBIO Manager"
+            VALUE "ProductName", "OpenUSBIO Manager"
+            VALUE "FileVersion", OPENUSBIO_DISPLAY_VERSION
+            VALUE "ProductVersion", OPENUSBIO_DISPLAY_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

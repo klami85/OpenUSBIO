@@ -1,0 +1,11 @@
+[package]
+name = "openusbio-manager"
+version = "0.7.1"
+edition = "2021"
+default-run = "openusbio-manager"
+
+[dependencies]
+eframe = { version = "0.35", default-features = false, features = ["glow", "accesskit"] }
+native-windows-gui = { version = "1.0.13", default-features = false, features = ["file-dialog"] }
+serde_json = "1"
+winapi = { version = "0.3.9", features = ["bcrypt", "winver", "shellapi", "wingdi", "winuser", "tlhelp32", "processthreadsapi", "handleapi", "securitybaseapi", "winbase", "setupapi", "devpkey", "synchapi", "winreg", "winsvc", "cfg", "cfgmgr32", "usbiodef"] }
