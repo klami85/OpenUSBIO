@@ -40,7 +40,7 @@ jobs:
       version: ${{ steps.check.outputs.version }}
       channel: ${{ steps.check.outputs.channel }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - id: check
@@ -76,7 +76,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Validate Manager version
@@ -97,7 +97,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo +1.100.1 build --release --locked --manifest-path manager/Cargo.toml --bin openusbio-manager-gui
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: needs.pin.outputs.bootstrap == 'true'
         with:
           name: OpenUSBIO-Proxy-Windows-${{ needs.pin.outputs.version }}
@@ -165,7 +165,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $index = Get-ChildItem -LiteralPath "$env:LOCALAPPDATA/OpenUSBIO-Manager/proxy-versions" -Recurse -Filter package.json
           if (@($index).Count -ne 3) { throw 'Expected three unique offline packages after four imports' }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: OpenUSBIO-Manager-Windows-${{ steps.version.outputs.version }}
           path: |
